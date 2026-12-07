@@ -8,6 +8,8 @@ The roast targets a genuine wart in our own make.fun entry repo
 u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4 (main.py,
 lines 158-160): a bare ``except Exception:`` that swallows every error
 and returns an empty ranking, so a crash looks exactly like a clean run.
+The roast lands because the failure is silent by design: nothing logs,
+nothing alerts, the ranking just comes back empty and looks intentional.
 """
 
 import os
@@ -30,6 +32,8 @@ def validate(line):
         raise ValueError("entry must be 1-180 characters")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if "\t" in line:
+        raise ValueError("entry must not contain tab characters")
     if line.strip() != line:
         raise ValueError("entry must not have leading/trailing whitespace")
     if any(ord(ch) < 0x20 for ch in line):
